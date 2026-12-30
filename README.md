@@ -1,73 +1,144 @@
-# React + TypeScript + Vite
+# Vladislav Revucki — портфолио Front-End разработчика
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+> **Vladislav Revucki CV** — современное одностраничное портфолио (SPA) Front-End разработчика.
 
-Currently, two official plugins are available:
+**Назначение проекта:** презентация навыков и опыта Front-End разработчика, каталог
+технологий с детальными карточками, список проектов и форма обратной связи для
+сбора лидов (заявок на консультацию).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+---
 
-## React Compiler
+## Содержание
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+1. [О проекте](#о-проекте)
+2. [Стек технологий](#стек-технологий)
+3. [Требования к окружению](#требования-к-окружению)
+4. [Пошаговая установка](#пошаговая-установка)
+6. [Переменные окружения](#переменные-окружения)
+7. [Команды для запуска](#команды-для-запуска)
+8. [Секции и маршруты приложения](#секции-и-маршруты-приложения)
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## О проекте
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+Vladislav Revucki CV — это лендинг-портфолио на React. Сайт состоит из
+виджетов (шапка, герой-секция, достижения, опыт, стек, портфолио, подвал),
+одной страницы (главная) и общей формы обратной связи.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+Ключевые возможности:
+- Просмотр технологического стека по категориям: `core` и `arch`.
+- Детальные карточки технологий с названием, описанием и цветовой маркировкой.
+- Хронология опыта работы с компаниями, ролями, периодами и тегами.
+- Ключевые достижения с метриками (ускорение загрузки, снижение задержки,
+  миграция легаси).
+- Навигация по якорям сайта с фиксированной шапкой и подвалом.
+- Форма обратной связи / заявка на консультацию.
+- Адаптивная вёрстка на Tailwind CSS v4, анимации Framer Motion.
+- Двуязычный интерфейс (RU / EN) с сохранением выбора в localStorage.
+- Тёмная и светлая темы.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Проект собран с помощью **Vite**, написан на **TypeScript**,
+использует **React Router** для клиентской маршрутизации
+и follows архитектуре **Feature-Sliced Design (FSD)**.
+
+## Стек технологий
+
+| Категория | Инструмент | Версия | Назначение |
+|-----------|------------|--------|------------|
+| Сборка / dev-сервер | Vite | ^7.3.1 | Сборка, горячая перезагрузка, проксирование env |
+| Фреймворк UI | React | ^19.2.0 | Интерфейс пользователя |
+| Рендеринг DOM | React DOM | ^19.2.0 | Привязка React к DOM |
+| Маршрутизация | React Router DOM | ^7.13.1 | SPA-роутинг |
+| Стилизация | Tailwind CSS | ^4.2.1 | Утилитарный CSS |
+| Плагин Tailwind для Vite | @tailwindcss/vite | ^4.2.1 | Интеграция Tailwind v4 в Vite |
+| Анимации | Framer Motion | ^12.35.0 | Плавные анимации элементов |
+| Иконки | Lucide React | ^0.577.0 | Набор иконок интерфейса |
+| Язык / типы | TypeScript | ~5.9.3 | Статическая типизация |
+| Линтер | ESLint (flat config) | ^9.39.1 | Проверка качества кода |
+
+## Требования к окружению
+
+- **Node.js** — v20 или выше (в проекте проверялось на **v24.10.1**).
+- **npm** — v10 или выше (в проекте проверялось на **v10.x**).
+- Доступ в интернет для установки пакетов из npm.
+
+Перед началом работы убедитесь, что Node.js и npm установлены:
+```bash
+node --version
+npm --version
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### Точки входа
+1. **`index.html`** — HTML-шаблон, в котором подключается скрипт `/src/main.tsx`.
+2. **`src/main.tsx`** — точка входа React: создаёт корень (`createRoot`) и рендерит `<App />` в `<div id="root">`.
+3. **`src/App.tsx`** — корневой компонент приложения с настройкой провайдеров (`ThemeProvider`, `LanguageProvider`, `ToastProvider`) и рендером layout (`Header` + `HomePage` + `Footer`).
+4. **`vite.config.ts`** — точка входа для сборщика Vite (плагины React и Tailwind, `loadEnv`).
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Пошаговая установка
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+1. **Склонируйте репозиторий** (или скопируйте папку проекта):
+   ```bash
+   git clone https://github.com/VladRevucki/front-end-developer-cv.git
+   cd front-end-developer-cv
+   ```
+
+2. **Установите зависимости**:
+   ```bash
+   npm install
+   ```
+
+3. **Запустите проект в режиме разработки**:
+   ```bash
+   npm run dev
+   ```
+
+4. Откройте в браузере адрес, указанный в терминале (обычно
+   `http://localhost:5173`).
+
+## Переменные окружения
+
+В репозитории **нет готового файла `.env`** — он не попадает в управление
+версиями (добавлен в `.gitignore`). Переменные настраиваются по необходимости.
+
+### Как настроить
+1. Создайте файл `.env` в корне проекта:
+   ```bash
+   touch .env
+   ```
+2. Откройте `.env` в любом текстовом редакторе и укажите актуальные значения.
+3. Перезапустите dev-сервер после любых изменений в `.env`.
+
+## Команды для запуска
+
+Все команды выполняются из корня проекта:
+
+| Команда | Назначение |
+|---------|------------|
+| `npm run dev` | Запуск dev-сервера Vite с горячей перезагрузкой (режим разработки) |
+| `npm run build` | Проверка типов (`tsc -b`) + продакшн-сборка в папку `dist/` |
+| `npm run preview` | Локальный предпросмотр собранной продакшн-версии |
+| `npm run lint` | Проверка кода ESLint |
+
+
+## Секции и маршруты приложения
+
+Приложение — одностраничное. Навигация внутри `src/pages/home/ui/HomePage.tsx`
+рендерит секции по порядку:
+
+| Якорь | Виджет | Описание |
+|-------|--------|----------|
+| `#top` | `Hero` | Герой-секция с представлением, контактной почтой и соцсетями |
+| `#achievements` | `Achievements` | Ключевые достижения с метриками |
+| `#experience` | `Experience` | Хронология опыта работы |
+| `#stack` | `Stack` | Технологический стек (`core` / `arch`) и языки |
+| `#portfolio` | `Portfolio` | Список проектов |
+
+Шапка (`Header`) содержит фиксированную навигацию по якорям, переключатель
+языка (RU / EN), переключатель темы и кнопку связи (Telegram). Мобильное
+меню дублирует набор якорев.
+
+## Лицензия
+
+Частный проект. Публикация и распространение без согласия автора
+не разрешены.
