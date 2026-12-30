@@ -1,7 +1,9 @@
 import { ExternalLink } from 'lucide-react';
 import type { Project } from '../model/types';
+import { useTranslation } from '../../../shared/lib';
 
 export function ProjectCard({ project }: { project: Project }) {
+  const t = useTranslation();
   const accentGradient =
     project.accent === 'cyan'
       ? 'from-cyan-500/20 via-indigo-500/15 to-slate-900/40'
@@ -47,7 +49,7 @@ export function ProjectCard({ project }: { project: Project }) {
           rel="noopener noreferrer"
           className={`flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r ${liveGradient} text-white text-sm font-medium transition-all`}
         >
-          <span>Открыть Live</span>
+          <span>{t.portfolio.live}</span>
           <ExternalLink className="w-4 h-4" />
         </a>
         <a
